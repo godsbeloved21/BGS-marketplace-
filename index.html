@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BGS Company — Affordable Web Builds, Storefronts &amp; BGS AI</title>
+  <title>BGS Company — Web &amp; Shop</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -14,7 +14,7 @@
       --accent: #22c55e;
       --accent-dark: #16a34a;
       --gold: #facc15;
-      --border: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.09);
     }
 
     * {
@@ -36,18 +36,17 @@
 
     .container {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 18px;
     }
 
     header {
-      padding: 18px 0;
+      padding: 16px 0;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      background: rgba(11, 15, 23, 0.94);
-      backdrop-filter: blur(8px);
+      background: rgba(11, 15, 23, 0.95);
       z-index: 20;
     }
 
@@ -55,20 +54,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .brand {
-      font-weight: 800;
+      font-weight: 900;
       font-size: 1.15rem;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
     }
 
     .brand span {
@@ -78,14 +71,14 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .nav-links a:not(.btn) {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
     }
 
@@ -99,9 +92,9 @@
       color: #061109;
       font-weight: 700;
       text-decoration: none;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       border: none;
       cursor: pointer;
     }
@@ -123,247 +116,118 @@
       background: transparent;
     }
 
-    .hype-pill {
+    .hero {
+      padding: 38px 0 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .hero {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .pill {
       display: inline-block;
       background: rgba(250, 204, 21, 0.14);
       color: var(--gold);
       border: 1px solid rgba(250, 204, 21, 0.35);
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .hero {
-      padding: 48px 0 32px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    @media (min-width: 840px) {
-      .hero {
-        grid-template-columns: 1.08fr 0.92fr;
-      }
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 2.95rem);
-      line-height: 1.14;
-      margin-bottom: 14px;
+      font-size: clamp(1.9rem, 5vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
     }
 
-    h1 .highlight {
+    h1 span {
       color: var(--accent);
     }
 
     .lead {
       color: var(--muted);
-      font-size: 1.04rem;
-      margin-bottom: 22px;
+      font-size: 1rem;
+      margin-bottom: 18px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .media-frame {
+    .showcase-card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(34, 197, 94, 0.25);
       border-radius: 16px;
-      overflow: hidden;
+      padding: 20px;
     }
 
-    .media-frame svg.bgs-scene {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: #0b111e;
-    }
-
-    @keyframes planeOrbit {
-      0% {
-        transform: rotate(0deg) translate(92px) rotate(0deg);
-      }
-      100% {
-        transform: rotate(360deg) translate(92px) rotate(-360deg);
-      }
-    }
-
-    @keyframes boxDrop1 {
-      0% {
-        transform: translate(0px, 0px) scale(0.7);
-        opacity: 0;
-      }
-      18% {
-        opacity: 1;
-      }
-      85% {
-        opacity: 1;
-      }
-      100% {
-        transform: translate(-18px, 118px) scale(1);
-        opacity: 0;
-      }
-    }
-
-    @keyframes boxDrop2 {
-      0% {
-        transform: translate(0px, 0px) scale(0.7);
-        opacity: 0;
-      }
-      20% {
-        opacity: 1;
-      }
-      85% {
-        opacity: 1;
-      }
-      100% {
-        transform: translate(22px, 114px) scale(1);
-        opacity: 0;
-      }
-    }
-
-    @keyframes bubbleCycle1 {
-      0%, 28% {
-        opacity: 1;
-        transform: translateY(0px) scale(1);
-      }
-      33%, 95% {
-        opacity: 0.25;
-        transform: translateY(2px) scale(0.97);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0px) scale(1);
-      }
-    }
-
-    @keyframes bubbleCycle2 {
-      0%, 30% {
-        opacity: 0.25;
-        transform: translateY(2px) scale(0.97);
-      }
-      35%, 64% {
-        opacity: 1;
-        transform: translateY(-2px) scale(1.02);
-      }
-      69%, 100% {
-        opacity: 0.25;
-        transform: translateY(2px) scale(0.97);
-      }
-    }
-
-    @keyframes bubbleCycle3 {
-      0%, 64% {
-        opacity: 0.25;
-        transform: translateY(2px) scale(0.97);
-      }
-      69%, 96% {
-        opacity: 1;
-        transform: translateY(-2px) scale(1.02);
-      }
-      100% {
-        opacity: 0.25;
-        transform: translateY(2px) scale(0.97);
-      }
-    }
-
-    .orbit-pivot {
-      transform-origin: 210px 142px;
-      animation: planeOrbit 6.5s linear infinite;
-    }
-
-    .drop-box-1 {
-      animation: boxDrop1 3.2s ease-in infinite;
-    }
-
-    .drop-box-2 {
-      animation: boxDrop2 3.2s ease-in 1.6s infinite;
-    }
-
-    .comic-b1 {
-      transform-origin: 390px 84px;
-      animation: bubbleCycle1 6s ease-in-out infinite;
-    }
-
-    .comic-b2 {
-      transform-origin: 475px 156px;
-      animation: bubbleCycle2 6s ease-in-out infinite;
-    }
-
-    .comic-b3 {
-      transform-origin: 395px 228px;
-      animation: bubbleCycle3 6s ease-in-out infinite;
-    }
-
-    .media-caption {
-      padding: 14px 16px;
-      border-top: 1px solid var(--border);
-      background: #101722;
-    }
-
-    .media-caption small {
+    .showcase-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 1px;
       color: var(--accent);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      font-size: 0.75rem;
+      background: rgba(34, 197, 94, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
-    .media-caption p {
+    .showcase-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .showcase-copy {
       color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .showcase-points {
+      list-style: none;
+      display: grid;
+      gap: 8px;
       font-size: 0.9rem;
-      margin-top: 4px;
+    }
+
+    .showcase-points li {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 10px;
     }
 
     section {
-      padding: 34px 0;
+      padding: 30px 0;
     }
 
     .section-title {
-      font-size: 1.5rem;
-      margin-bottom: 8px;
+      font-size: 1.42rem;
+      margin-bottom: 6px;
     }
 
     .section-sub {
       color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 20px;
+      font-size: 0.94rem;
+      margin-bottom: 16px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-      gap: 18px;
-    }
-
-    .terms-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
       gap: 16px;
-    }
-
-    .term-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .term-card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .term-card p {
-      color: var(--muted);
-      font-size: 0.93rem;
     }
 
     .card {
@@ -377,165 +241,208 @@
 
     .card img {
       width: 100%;
-      height: 170px;
+      height: 160px;
       object-fit: cover;
       display: block;
-      background: #0e1522;
+      background: #0d1420;
     }
 
     .card-body {
-      padding: 18px;
+      padding: 16px;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .tag {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--accent);
       background: rgba(34, 197, 94, 0.12);
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 6px;
       margin-bottom: 8px;
     }
 
     .card h3 {
-      font-size: 1.12rem;
+      font-size: 1.06rem;
       margin-bottom: 6px;
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
 
     .card-link {
       color: var(--accent);
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
     .card-link:hover {
       text-decoration: underline;
     }
 
-    /* BGS AI Box */
-    .ai-box {
-      background: linear-gradient(160deg, #141e30, #0f1623);
-      border: 1px solid rgba(34, 197, 94, 0.28);
+    .terms-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .terms-list {
+      padding-left: 18px;
+      display: grid;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .terms-list strong {
+      color: var(--text);
+    }
+
+    .ai-box,
+    .feedback-box {
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 18px;
     }
 
-    .ai-box.active-glow {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.22);
+    .ai-box {
+      border-color: rgba(34, 197, 94, 0.3);
     }
 
-    .ai-header {
+    .ai-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .ai-badge {
-      background: rgba(34, 197, 94, 0.16);
+    .ai-status {
+      font-size: 0.78rem;
+      font-weight: 700;
       color: var(--accent);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      font-weight: 800;
-      font-size: 0.8rem;
+      background: rgba(34, 197, 94, 0.14);
       padding: 4px 10px;
       border-radius: 999px;
     }
 
-    .ai-chips {
+    .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .ai-chip {
+    .chip {
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 7px 12px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       cursor: pointer;
     }
 
-    .ai-chip:hover {
+    .chip:hover {
       border-color: var(--accent);
       color: var(--accent);
     }
 
-    .ai-chat {
-      background: #0a0f18;
+    .chat-log {
+      background: #090e17;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
-      max-height: 260px;
+      padding: 12px;
+      min-height: 110px;
+      max-height: 240px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .msg {
-      padding: 10px 13px;
+    .bubble {
+      padding: 10px 12px;
       border-radius: 10px;
       font-size: 0.92rem;
       max-width: 92%;
     }
 
-    .msg-ai {
+    .bubble-ai {
       background: #142033;
       color: var(--text);
       align-self: flex-start;
-      border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .msg-user {
-      background: rgba(34, 197, 94, 0.18);
+    .bubble-user {
+      background: rgba(34, 197, 94, 0.2);
       color: #dcfce7;
       align-self: flex-end;
-      border: 1px solid rgba(34, 197, 94, 0.35);
     }
 
-    .ai-form {
-      display: flex;
+    .chat-form,
+    .fb-grid {
+      display: grid;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
-    .ai-input {
-      flex: 1;
-      min-width: 210px;
-      background: #0b1019;
+    .chat-form {
+      grid-template-columns: 1fr auto;
+    }
+
+    @media (max-width: 520px) {
+      .chat-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .fb-top {
+        display: grid;
+        grid-template-columns: 1fr 190px;
+        gap: 10px;
+      }
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      background: #0a0f18;
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.95rem;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-family: inherit;
     }
 
-    .ai-input:focus {
+    .textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
       outline: none;
       border-color: var(--accent);
     }
 
-    .ai-wa-row {
-      margin-top: 12px;
+    .chat-foot,
+    .fb-actions {
+      margin-top: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -545,149 +452,62 @@
       color: var(--muted);
     }
 
-    /* Feedback Box */
-    .feedback-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-
-    .feedback-form {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 680px) {
-      .feedback-row-top {
-        display: grid;
-        grid-template-columns: 1fr 200px;
-        gap: 12px;
-      }
-    }
-
-    .field-input,
-    .field-select,
-    .field-textarea {
-      width: 100%;
-      background: #0b1019;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.95rem;
-      font-family: inherit;
-    }
-
-    .field-textarea {
-      min-height: 92px;
-      resize: vertical;
-    }
-
-    .field-input:focus,
-    .field-select:focus,
-    .field-textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .feedback-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .feedback-status {
-      font-size: 0.88rem;
+    .fb-note {
       color: var(--accent);
-      min-height: 20px;
+      font-size: 0.86rem;
     }
 
-    .feedback-list {
-      margin-top: 16px;
+    .fb-items {
+      margin-top: 14px;
       display: grid;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .feedback-item {
-      background: #0d131e;
+    .fb-item {
+      background: #0c121c;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       font-size: 0.9rem;
     }
 
-    .feedback-item strong {
-      color: var(--text);
-    }
-
-    .feedback-item span.rating {
+    .fb-item span {
       color: var(--gold);
       font-size: 0.82rem;
       margin-left: 6px;
     }
 
-    .feedback-item p {
+    .fb-item p {
       color: var(--muted);
       margin-top: 4px;
     }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0 42px;
+      padding: 24px 0 36px;
       margin-top: 24px;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    .footer-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .footer-top {
+    .footer-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .copyright-note {
-      font-size: 0.84rem;
-      color: #b5c0d4;
+      gap: 10px;
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <div class="brand-wrap">
-        <svg width="36" height="36" viewBox="0 0 64 64" role="img" aria-label="BGS Company sphere and plane emblem">
-          <defs>
-            <radialGradient id="miniSphere" cx="35%" cy="30%" r="65%">
-              <stop offset="0%" stop-color="#38bdf8" />
-              <stop offset="55%" stop-color="#15803d" />
-              <stop offset="100%" stop-color="#09101c" />
-            </radialGradient>
-          </defs>
-          <circle cx="32" cy="32" r="26" fill="url(#miniSphere)" stroke="#22c55e" stroke-width="2" />
-          <ellipse cx="32" cy="32" rx="30" ry="11" fill="none" stroke="#f8fafc" stroke-width="1.4" stroke-dasharray="3 2" transform="rotate(-18 32 32)" />
-          <path d="M45 12 L52 17 L46 21 L47 26 L43 24 L42 20 L37 22 L36 19 L42 17 Z" fill="#ffffff" />
-          <text x="32" y="36" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="900">BGS</text>
-        </svg>
-        <div class="brand">BGS <span>COMPANY</span></div>
-      </div>
-
+      <div class="brand">BGS <span>COMPANY</span></div>
       <div class="nav-links">
-        <a href="#standards">Standards &amp; Terms</a>
-        <a href="#services">Web &amp; Shop</a>
-        <a href="#bgs-ai" class="open-ai-trigger">BGS AI</a>
+        <a href="#web-and-shop">Web &amp; Shop</a>
+        <a href="#terms">Terms &amp; Conditions</a>
+        <a href="#bgs-ai">BGS AI</a>
         <a href="#feedback">Feedback</a>
-        <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20order%20or%20negotiate%20a%20web%20build!" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20chat%20about%20Web%20%26%20Shop." target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
   </header>
@@ -695,79 +515,127 @@
   <main>
     <section class="hero">
       <div class="container">
-        <div class="hype-pill">LOCAL &amp; INTERNATIONAL • NEGOTIABLE FOR YOUR WALLET</div>
-        <h1>Peak satisfaction, <span class="highlight">crazy-affordable</span> web &amp; drops for your wallet.</h1>
+        <div class="pill">LOCAL &amp; INTERNATIONAL • NEGOTIABLE FOR YOUR WALLET</div>
+        <h1>Peak satisfaction, <span>affordable</span> web &amp; drops for your wallet.</h1>
         <p class="lead">
-          At <strong>BGS Company</strong>, we aim for <strong>peak customer satisfaction at large—whether local or international</strong>. Get super affordable, negotiable web services tailored for your income or wallet, plus standout drops ready to order on WhatsApp.
+          <strong>BGS Company</strong> focuses on peak customer satisfaction locally and internationally—offering negotiable web builds tailored for your wallet plus shop drops you can order directly on WhatsApp.
         </p>
         <div class="hero-actions">
-          <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20negotiate%20an%20affordable%20website%20package!" target="_blank" rel="noopener">Negotiate My Price Now</a>
-          <button type="button" class="btn btn-outline open-ai-trigger">Ask BGS AI</button>
+          <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20negotiate%20a%20web%20build%20for%20my%20wallet." target="_blank" rel="noopener">Negotiate Web Build</a>
+          <a class="btn btn-outline" href="#bgs-ai">Ask BGS AI</a>
         </div>
       </div>
 
       <div class="container">
-        <div class="media-frame">
-          <svg class="bgs-scene" viewBox="0 0 640 340" role="img" aria-label="Animated BGS sphere with orbiting plane dropping boxes to tiny people with black and white comic chat bubbles">
-            <defs>
-              <radialGradient id="bgsSphereGrad" cx="35%" cy="28%" r="68%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95" />
-                <stop offset="48%" stop-color="#16a34a" stop-opacity="0.88" />
-                <stop offset="100%" stop-color="#09111e" stop-opacity="1" />
-              </radialGradient>
-              <linearGradient id="sceneBg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#0f172a" />
-                <stop offset="100%" stop-color="#080c14" />
-              </linearGradient>
-            </defs>
+        <div class="showcase-card">
+          <div class="showcase-badge">BGS COMPANY</div>
+          <div class="showcase-title">Built for Local &amp; Global Buyers</div>
+          <p class="showcase-copy">Simple terms, fair negotiation for your wallet, and direct WhatsApp ordering.</p>
+          <ul class="showcase-points">
+            <li><strong>Web:</strong> Affordable &amp; negotiable websites/storefronts for your wallet</li>
+            <li><strong>Shop:</strong> Featured drops with delivery address required</li>
+            <li><strong>Payment:</strong> Upfront payment required to start</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-            <rect width="640" height="340" fill="url(#sceneBg)" />
+    <section id="web-and-shop">
+      <div class="container">
+        <h2 class="section-title">Web &amp; Shop</h2>
+        <p class="section-sub"><strong>Web</strong> is for affordable, negotiable website/storefront builds; <strong>Shop</strong> is for product drops you can order with your delivery address and upfront payment.</p>
+        <div class="grid">
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+              alt="Web design and storefront build"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+            <div class="card-body">
+              <div>
+                <span class="tag">WEB • NEGOTIABLE</span>
+                <h3>Website &amp; Storefront Builds</h3>
+                <p>Clean landing pages and online shops priced affordably and negotiable for your wallet. Upfront payment starts the build.</p>
+              </div>
+              <a class="card-link" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20a%20web%20build%20and%20want%20to%20negotiate%20for%20my%20wallet." target="_blank" rel="noopener">Order Web Build →</a>
+            </div>
+          </div>
 
-            <line x1="24" y1="292" x2="616" y2="292" stroke="#26344d" stroke-width="2" />
-            <ellipse cx="210" cy="292" rx="135" ry="10" fill="#22c55e" fill-opacity="0.1" />
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+              alt="Footwear shop item"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+            <div class="card-body">
+              <div>
+                <span class="tag">SHOP • ADDRESS REQUIRED</span>
+                <h3>Footwear &amp; Drops</h3>
+                <p>Available locally and internationally. Provide your delivery address and upfront payment on WhatsApp to lock your order.</p>
+              </div>
+              <a class="card-link" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20shop%20Footwear%20%26%20Drops.%20My%20delivery%20address%20is%3A%20" target="_blank" rel="noopener">Shop Now →</a>
+            </div>
+          </div>
 
-            <circle cx="210" cy="142" r="92" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.55" />
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+              alt="Tech and accessories shop item"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+            <div class="card-body">
+              <div>
+                <span class="tag">SHOP • UPFRONT PAY</span>
+                <h3>Gear &amp; Extras</h3>
+                <p>Selected items and extras for local and international buyers. Delivery address and upfront payment are required.</p>
+              </div>
+              <a class="card-link" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20order%20from%20Gear%20%26%20Extras.%20My%20delivery%20address%20is%3A%20" target="_blank" rel="noopener">Order Item →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <circle cx="210" cy="142" r="66" fill="url(#bgsSphereGrad)" stroke="#e2e8f0" stroke-width="2" />
-            <ellipse cx="210" cy="142" rx="66" ry="22" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.35" />
-            <ellipse cx="210" cy="142" rx="22" ry="66" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.35" />
-            <text x="210" y="139" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="900" letter-spacing="2">BGS</text>
-            <text x="210" y="156" text-anchor="middle" fill="#dcfce7" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" letter-spacing="1.4">GLOBAL &amp; LOCAL</text>
+    <section id="terms">
+      <div class="container">
+        <h2 class="section-title">Terms &amp; Conditions</h2>
+        <p class="section-sub">Please review these terms before ordering from Web &amp; Shop.</p>
+        <div class="terms-box">
+          <ul class="terms-list">
+            <li><strong>Satisfaction:</strong> We aim for peak customer satisfaction locally and internationally.</li>
+            <li><strong>Wallet-Friendly Web Pricing:</strong> Web build prices are affordable and negotiable for your wallet.</li>
+            <li><strong>Upfront Payment:</strong> Upfront payment is required to begin any web build or product order.</li>
+            <li><strong>Delivery Address:</strong> A valid delivery address is required for all physical product orders.</li>
+            <li><strong>No Copying:</strong> All rights reserved. This website, its design, code, and content cannot be copied or reused without permission.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-            <g class="orbit-pivot">
-              <g transform="translate(-16, -12)">
-                <path d="M2 12 L18 9 L28 1 L32 3 L25 10 L35 12 L33 15 L22 14 L14 21 L11 19 L17 13 L2 15 Z" fill="#f8fafc" stroke="#090d16" stroke-width="1" />
-              </g>
-            </g>
+    <section id="bgs-ai">
+      <div class="container">
+        <h2 class="section-title">BGS AI</h2>
+        <p class="section-sub">Ask a question or tap a quick button below.</p>
+        <div class="ai-box">
+          <div class="ai-top">
+            <strong>BGS AI Assistant</strong>
+            <span class="ai-status">READY</span>
+          </div>
 
-            <g class="drop-box-1" transform="translate(162, 146)">
-              <rect x="-8" y="-8" width="16" height="16" rx="3" fill="#facc15" stroke="#090d16" stroke-width="1.8" />
-              <line x1="-8" y1="0" x2="8" y2="0" stroke="#090d16" stroke-width="1.4" />
-              <line x1="0" y1="-8" x2="0" y2="8" stroke="#090d16" stroke-width="1.4" />
-            </g>
+          <div class="chips">
+            <button type="button" class="chip" data-q="What is Web and Shop?">What is Web &amp; Shop?</button>
+            <button type="button" class="chip" data-q="What are the terms and conditions?">Terms &amp; conditions</button>
+            <button type="button" class="chip" data-q="Is pricing negotiable for my wallet?">Negotiable for wallet</button>
+          </div>
 
-            <g class="drop-box-2" transform="translate(242, 142)">
-              <rect x="-8" y="-8" width="16" height="16" rx="3" fill="#22c55e" stroke="#090d16" stroke-width="1.8" />
-              <line x1="-8" y1="0" x2="8" y2="0" stroke="#090d16" stroke-width="1.4" />
-              <line x1="0" y1="-8" x2="0" y2="8" stroke="#090d16" stroke-width="1.4" />
-            </g>
+          <div id="aiLog" class="chat-log" aria-live="polite">
+            <div class="bubble bubble-ai">
+              Hi! I am BGS AI. Ask about Web &amp; Shop, upfront payment, delivery address, or negotiable pricing for your wallet.
+            </div>
+          </div>
 
-            <g transform="translate(136, 266)">
-              <circle cx="0" cy="-18" r="5.5" fill="#f8fafc" stroke="#090d16" stroke-width="1.6" />
-              <path d="M-6 -11 L6 -11 L8 3 L-8 3 Z" fill="#38bdf8" stroke="#090d16" stroke-width="1.5" />
-              <line x1="-4" y1="3" x2="-6" y2="25" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="4" y1="3" x2="6" y2="25" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="-6" y1="-8" x2="-13" y2="-16" stroke="#f8fafc" stroke-width="2.3" stroke-linecap="round" />
-              <line x1="6" y1="-8" x2="12" y2="-15" stroke="#f8fafc" stroke-width="2.3" stroke-linecap="round" />
-            </g>
-
-            <g transform="translate(212, 266)">
-              <circle cx="0" cy="-18" r="5.5" fill="#f8fafc" stroke="#090d16" stroke-width="1.6" />
-              <path d="M-6 -11 L6 -11 L8 3 L-8 3 Z" fill="#22c55e" stroke="#090d16" stroke-width="1.5" />
-              <line x1="-4" y1="3" x2="-6" y2="25" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="4" y1="3" x2="6" y2="25" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" />
-              <line x1="-6" y1="-8" x2="-12" y2="-15" stroke="#f8fafc" stroke-width="2.3" stroke-linecap="round" />
-              <line x1="6" y1="-8" x2="13" y2="-16" stroke="#f8fafc" stroke-width="2.3" stroke-linecap="round" />
-            </g>
-
-            <g transform="translate(278, 266
+          <form id="aiForm" class
+  
