@@ -59,6 +59,12 @@
       flex-wrap: wrap;
     }
 
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .brand {
       font-weight: 800;
       font-size: 1.15rem;
@@ -139,7 +145,7 @@
 
     @media (min-width: 840px) {
       .hero {
-        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-columns: 1.12fr 0.88fr;
       }
     }
 
@@ -172,11 +178,11 @@
       overflow: hidden;
     }
 
-    .media-frame img {
+    .media-frame svg.bgs-graphic {
       width: 100%;
-      height: 205px;
-      object-fit: cover;
+      height: auto;
       display: block;
+      background: #0d1421;
     }
 
     .media-caption {
@@ -218,6 +224,30 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
       gap: 18px;
+    }
+
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .term-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .term-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .term-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
     }
 
     .card {
@@ -317,168 +347,5 @@
       color: var(--text);
       border: 1px solid var(--border);
       padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-
-    .ai-chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .ai-chat {
-      background: #0a0f18;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      max-height: 260px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .msg {
-      padding: 10px 13px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      max-width: 92%;
-    }
-
-    .msg-ai {
-      background: #142033;
-      color: var(--text);
-      align-self: flex-start;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .msg-user {
-      background: rgba(34, 197, 94, 0.18);
-      color: #dcfce7;
-      align-self: flex-end;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-
-    .ai-form {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .ai-input {
-      flex: 1;
-      min-width: 210px;
-      background: #0b1019;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 0.95rem;
-    }
-
-    .ai-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .ai-wa-row {
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 40px;
-      margin-top: 24px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="container nav">
-      <div class="brand">BGS <span>COMPANY</span></div>
-      <div class="nav-links">
-        <a href="#services">Web &amp; Shop</a>
-        <a href="#bgs-ai">BGS AI</a>
-        <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20an%20affordable%20website%20or%20to%20order%20now!" target="_blank" rel="noopener">Chat on WhatsApp</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hype-pill">SUPER AFFORDABLE • NEGOTIABLE TO YOUR WALLET</div>
-        <h1>Don't sleep—get a <span class="highlight">money-making website</span> built for your exact budget.</h1>
-        <p class="lead">
-          BGS Company does <strong>clean, fast web services</strong> at prices that fit your income or pocket—<strong>100% negotiable</strong>, zero stress, and built to get customers sliding into your DMs or WhatsApp fast.
-        </p>
-        <div class="hero-actions">
-          <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20negotiate%20an%20affordable%20website%20package!" target="_blank" rel="noopener">Negotiate My Price Now</a>
-          <a class="btn btn-outline" href="#bgs-ai">Ask BGS AI</a>
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="media-frame">
-          <img
-            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
-            alt="Digital workspace and storefront analytics"
-            loading="lazy"
-            onerror="this.style.display='none'"
-          />
-          <div class="media-caption">
-            <small>Pocket-Friendly Web + Direct WhatsApp</small>
-            <p>Talk &amp; negotiate directly: +234 707 685 3201</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="services">
-      <div class="container">
-        <h2 class="section-title">Web Services &amp; Featured Drops</h2>
-        <p class="section-sub">Crazy-value web builds that fit your wallet—plus hot picks ready to order on WhatsApp.</p>
-        <div class="grid">
-          <div class="card">
-            <img
-              src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&amp;fit=crop&amp;w=800&q=80"
-              alt="Affordable web packages and storefront setup"
-              loading="lazy"
-              onerror="this.style.display='none'"
-            />
-            <div class="card-body">
-              <div>
-                <span class="tag">PRICE NEGOTIABLE</span>
-                <h3>Budget-Friendly Web Services</h3>
-                <p>Landing pages, business sites, and WhatsApp storefronts built fast—tell us what your wallet can carry and let's make a deal.</p>
-              </div>
-              <a class="card-link" href="https://wa.me/2347076853201?text=Hi%20BGS%2C%20I%20want%20to%20negotiate%20a%20web%20service%20that%20fits%20my%20budget!" target="_blank" rel="noopener">Grab a Budget Deal →</a>
-            </div>
-          </div>
-
-          <div class="card">
-            <img
-              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=800&q=80"
-              alt="Signature sneakers product showcase"
-              loading="lazy"
-              onerror="this.style.display='none'"
-            />
-            <div class="card-body">
-              <div>
-                <span class="tag">HOT DROP</span>
-                <h3>BGS Footwear &amp; Drops</h3>
-                <p>Clean kicks and everyday drops with instant WhatsApp ordering—tap and lock yours in before stock moves.</p>
-              </div>
-              <a class="card-link" href="
-                
+      border-radius: 999px
+    
