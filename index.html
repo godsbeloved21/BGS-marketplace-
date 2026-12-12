@@ -347,5 +347,226 @@
       color: var(--text);
       border: 1px solid var(--border);
       padding: 7px 12px;
-      border-radius: 999px
-    
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .ai-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .ai-chat {
+      background: #0a0f18;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .msg {
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      max-width: 92%;
+    }
+
+    .msg-ai {
+      background: #142033;
+      color: var(--text);
+      align-self: flex-start;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .msg-user {
+      background: rgba(34, 197, 94, 0.18);
+      color: #dcfce7;
+      align-self: flex-end;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .ai-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ai-input {
+      flex: 1;
+      min-width: 210px;
+      background: #0b1019;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+    }
+
+    .ai-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .ai-wa-row {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand-wrap">
+        <svg width="32" height="32" viewBox="0 0 64 64" role="img" aria-label="BGS Company mark">
+          <defs>
+            <linearGradient id="bgsGradMini" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#22c55e" />
+              <stop offset="100%" stop-color="#0ea5e9" />
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="56" height="56" rx="16" fill="#121c2e" stroke="url(#bgsGradMini)" stroke-width="3" />
+          <text x="32" y="40" text-anchor="middle" fill="#f3f6fb" font-family="system-ui, sans-serif" font-size="22" font-weight="900">BGS</text>
+        </svg>
+        <div class="brand">BGS <span>COMPANY</span></div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#standards">Standards &amp; Terms</a>
+        <a href="#services">Web &amp; Shop</a>
+        <a href="#bgs-ai">BGS AI</a>
+        <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20order%20or%20negotiate%20a%20web%20build!" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hype-pill">LOCAL &amp; INTERNATIONAL • NEGOTIABLE TO YOUR WALLET</div>
+        <h1>Peak satisfaction, <span class="highlight">crazy-affordable</span> web &amp; drops for every wallet.</h1>
+        <p class="lead">
+          At <strong>BGS Company</strong>, we aim for <strong>peak customer satisfaction at large—whether local or international</strong>. Get super affordable, negotiable web services tailored to your income or pocket, plus standout drops ready to order on WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20negotiate%20an%20affordable%20website%20package!" target="_blank" rel="noopener">Negotiate My Price Now</a>
+          <a class="btn btn-outline" href="#bgs-ai">Ask BGS AI</a>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="media-frame">
+          <svg class="bgs-graphic" viewBox="0 0 640 340" role="img" aria-label="BGS Company graphical brand showcase for local and international clients">
+            <defs>
+              <linearGradient id="bgsBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#111a2d" />
+                <stop offset="100%" stop-color="#0b101b" />
+              </linearGradient>
+              <linearGradient id="bgsRing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#22c55e" />
+                <stop offset="100%" stop-color="#38bdf8" />
+              </linearGradient>
+            </defs>
+            <rect width="640" height="340" fill="url(#bgsBg)" />
+            <circle cx="535" cy="65" r="115" fill="#22c55e" fill-opacity="0.11" />
+            <circle cx="110" cy="295" r="95" fill="#38bdf8" fill-opacity="0.09" />
+
+            <rect x="38" y="38" width="126" height="126" rx="26" fill="#162238" stroke="url(#bgsRing)" stroke-width="3" />
+            <text x="101" y="96" text-anchor="middle" fill="#f3f6fb" font-family="system-ui, sans-serif" font-size="34" font-weight="900">BGS</text>
+            <text x="101" y="124" text-anchor="middle" fill="#22c55e" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="2">GLOBAL &amp; LOCAL</text>
+
+            <text x="190" y="74" fill="#facc15" font-family="system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="1">BGS COMPANY OFFICIAL</text>
+            <text x="190" y="108" fill="#f3f6fb" font-family="system-ui, sans-serif" font-size="25" font-weight="800">Peak Satisfaction Worldwide</text>
+            <text x="190" y="136" fill="#9aa7bd" font-family="system-ui, sans-serif" font-size="14">Affordable &amp; negotiable web builds + hot drops</text>
+
+            <rect x="38" y="192" width="564" height="110" rx="18" fill="#131d2f" stroke="#263652" />
+            <text x="60" y="226" fill="#22c55e" font-family="system-ui, sans-serif" font-size="13" font-weight="800">✓ LOCAL &amp; INTERNATIONAL REACH</text>
+            <text x="60" y="248" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12.5">Built for peak satisfaction across borders &amp; local spots</text>
+
+            <text x="60" y="278" fill="#facc15" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">• Product orders require a delivery address</text>
+            <text x="335" y="278" fill="#facc15" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">• Upfront payment required</text>
+          </svg>
+          <div class="media-caption">
+            <small>BGS Company • Local &amp; International</small>
+            <p>Direct WhatsApp: +234 707 685 3201</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="standards">
+      <div class="container">
+        <h2 class="section-title">How We Work — Clear &amp; Straightforward</h2>
+        <p class="section-sub">Serving customers locally and internationally with zero guesswork before any order or build starts.</p>
+        <div class="terms-grid">
+          <div class="term-card">
+            <span class="tag">PEAK SATISFACTION</span>
+            <h3>Local &amp; International Standards</h3>
+            <p>We push for peak customer satisfaction at large—whether you are right around the corner or ordering internationally—with clean work and fast communication.</p>
+          </div>
+
+          <div class="term-card">
+            <span class="tag">DELIVERY ADDRESS</span>
+            <h3>Address Required for Products</h3>
+            <p>If you buy a product from us, a complete and accurate delivery address is required so your item can be routed and delivered smoothly.</p>
+          </div>
+
+          <div class="term-card">
+            <span class="tag">UPFRONT PAYMENT</span>
+            <h3>Upfront Payment Needed</h3>
+            <p>An upfront payment is required to lock in your order or web build—and for web services, pricing stays super affordable and negotiable to fit your wallet or income.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Web Services &amp; Featured Drops</h2>
+        <p class="section-sub">Super affordable, wallet-friendly web builds—plus products ready to order with your delivery address and upfront payment.</p>
+        <div class="grid">
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+              alt="Affordable web packages and storefront setup"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+            <div class="card-body">
+              <div>
+                <span class="tag">PRICE NEGOTIABLE</span>
+                <h3>Budget-Friendly Web Services</h3>
+                <p>Landing pages, business websites, and WhatsApp storefronts built fast—negotiable to fit your income or pocket, with upfront payment to kick off.</p>
+              </div>
+              <a class="card-link" href="https://wa.me/2347076853201?text=Hi%20BGS%2C%20I%20want%20to%20negotiate%20an%20affordable%20web%20service%20for%20my%20budget%20(upfront%20payment%20ready)." target="_blank" rel="noopener">Negotiate Web Build →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+              alt="Signature sneakers product showcase"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+            <div class="card-
+  
