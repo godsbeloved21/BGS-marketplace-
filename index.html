@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BGS Company — Web & Digital Solutions</title>
+  <title>BGS Company — Affordable Web Builds, Storefronts &amp; BGS AI</title>
   <style>
     :root {
       --bg: #0b0f17;
       --card: #131a26;
+      --card-2: #0f1622;
       --text: #f3f6fb;
       --muted: #9aa7bd;
       --accent: #22c55e;
       --accent-dark: #16a34a;
+      --gold: #facc15;
       --border: rgba(255, 255, 255, 0.08);
     }
 
@@ -19,6 +21,10 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -30,19 +36,19 @@
 
     .container {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
     header {
-      padding: 20px 0;
+      padding: 18px 0;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      background: rgba(11, 15, 23, 0.92);
+      background: rgba(11, 15, 23, 0.94);
       backdrop-filter: blur(8px);
-      z-index: 10;
+      z-index: 20;
     }
 
     .nav {
@@ -50,6 +56,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -62,6 +69,24 @@
       color: var(--accent);
     }
 
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:not(.btn) {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:not(.btn):hover {
+      color: var(--text);
+    }
+
     .btn {
       display: inline-block;
       background: var(--accent);
@@ -71,6 +96,8 @@
       padding: 11px 18px;
       border-radius: 10px;
       font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
     }
 
     .btn:hover {
@@ -90,29 +117,45 @@
       background: transparent;
     }
 
+    .hype-pill {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
     .hero {
-      padding: 52px 0 32px;
+      padding: 48px 0 32px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 28px;
       align-items: center;
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 840px) {
       .hero {
-        grid-template-columns: 1.12fr 0.88fr;
+        grid-template-columns: 1.15fr 0.85fr;
       }
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      line-height: 1.15;
+      font-size: clamp(2rem, 5vw, 2.95rem);
+      line-height: 1.14;
       margin-bottom: 14px;
+    }
+
+    h1 .highlight {
+      color: var(--accent);
     }
 
     .lead {
       color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       margin-bottom: 22px;
     }
 
@@ -131,7 +174,7 @@
 
     .media-frame img {
       width: 100%;
-      height: 210px;
+      height: 205px;
       object-fit: cover;
       display: block;
     }
@@ -162,7 +205,13 @@
 
     .section-title {
       font-size: 1.5rem;
-      margin-bottom: 18px;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
     }
 
     .grid {
@@ -182,7 +231,7 @@
 
     .card img {
       width: 100%;
-      height: 175px;
+      height: 170px;
       object-fit: cover;
       display: block;
       background: #0e1522;
@@ -197,8 +246,19 @@
       gap: 12px;
     }
 
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(34, 197, 94, 0.12);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
     .card h3 {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       margin-bottom: 6px;
     }
 
@@ -210,8 +270,128 @@
     .card-link {
       color: var(--accent);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.93rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* BGS AI Box */
+    .ai-box {
+      background: linear-gradient(160deg, #141e30, #0f1623);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .ai-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ai-badge {
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .ai-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ai-chip {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .ai-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .ai-chat {
+      background: #0a0f18;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .msg {
+      padding: 10px 13px;
+      border-radius: 10px;
       font-size: 0.92rem;
+      max-width: 92%;
+    }
+
+    .msg-ai {
+      background: #142033;
+      color: var(--text);
+      align-self: flex-start;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .msg-user {
+      background: rgba(34, 197, 94, 0.18);
+      color: #dcfce7;
+      align-self: flex-end;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .ai-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ai-input {
+      flex: 1;
+      min-width: 210px;
+      background: #0b1019;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+    }
+
+    .ai-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .ai-wa-row {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
     footer {
@@ -227,20 +407,25 @@
   <header>
     <div class="container nav">
       <div class="brand">BGS <span>COMPANY</span></div>
-      <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20start%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <div class="nav-links">
+        <a href="#services">Web &amp; Shop</a>
+        <a href="#bgs-ai">BGS AI</a>
+        <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20an%20affordable%20website%20or%20to%20order%20now!" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero">
       <div class="container">
-        <h1>Clean websites &amp; digital storefronts built to convert.</h1>
+        <div class="hype-pill">SUPER AFFORDABLE • NEGOTIABLE TO YOUR WALLET</div>
+        <h1>Don't sleep—get a <span class="highlight">money-making website</span> built for your exact budget.</h1>
         <p class="lead">
-          BGS Company builds fast landing pages, online stores, and custom web solutions—with direct WhatsApp order flows so customers can reach you instantly.
+          BGS Company does <strong>clean, fast web services</strong> at prices that fit your income or pocket—<strong>100% negotiable</strong>, zero stress, and built to get customers sliding into your DMs or WhatsApp fast.
         </p>
         <div class="hero-actions">
-          <a class="btn" href="https://wa.me/2347076853201?text=Hello%20BGS%20Company%2C%20I%27d%20like%20a%20website%20quote." target="_blank" rel="noopener">Get Started</a>
-          <a class="btn btn-outline" href="#projects">See Work</a>
+          <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20negotiate%20an%20affordable%20website%20package!" target="_blank" rel="noopener">Negotiate My Price Now</a>
+          <a class="btn btn-outline" href="#bgs-ai">Ask BGS AI</a>
         </div>
       </div>
 
@@ -253,8 +438,8 @@
             onerror="this.style.display='none'"
           />
           <div class="media-caption">
-            <small>Direct WhatsApp Ordering</small>
-            <p>Active line: +234 707 685 3201</p>
+            <small>Pocket-Friendly Web + Direct WhatsApp</small>
+            <p>Talk &amp; negotiate directly: +234 707 685 3201</p>
           </div>
         </div>
       </div>
@@ -262,91 +447,38 @@
 
     <section id="services">
       <div class="container">
-        <h2 class="section-title">Featured Products &amp; Services</h2>
+        <h2 class="section-title">Web Services &amp; Featured Drops</h2>
+        <p class="section-sub">Crazy-value web builds that fit your wallet—plus hot picks ready to order on WhatsApp.</p>
         <div class="grid">
-          <!-- Product / Item 1: Apparel & Sneakers -->
           <div class="card">
             <img
-              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
+              src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&amp;fit=crop&amp;w=800&q=80"
+              alt="Affordable web packages and storefront setup"
+              loading="lazy"
+              onerror="this.style.display='none'"
+            />
+            <div class="card-body">
+              <div>
+                <span class="tag">PRICE NEGOTIABLE</span>
+                <h3>Budget-Friendly Web Services</h3>
+                <p>Landing pages, business sites, and WhatsApp storefronts built fast—tell us what your wallet can carry and let's make a deal.</p>
+              </div>
+              <a class="card-link" href="https://wa.me/2347076853201?text=Hi%20BGS%2C%20I%20want%20to%20negotiate%20a%20web%20service%20that%20fits%20my%20budget!" target="_blank" rel="noopener">Grab a Budget Deal →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img
+              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=800&q=80"
               alt="Signature sneakers product showcase"
               loading="lazy"
               onerror="this.style.display='none'"
             />
             <div class="card-body">
               <div>
+                <span class="tag">HOT DROP</span>
                 <h3>BGS Footwear &amp; Drops</h3>
-                <p>Clean product cards, instant size/item inquiries, and direct WhatsApp checkout for buyers.</p>
+                <p>Clean kicks and everyday drops with instant WhatsApp ordering—tap and lock yours in before stock moves.</p>
               </div>
-              <a class="card-link" href="https://wa.me/2347076853201?text=Hi%20BGS%2C%20I%20want%20to%20order%20or%20ask%20about%20Footwear%20%26%20Drops." target="_blank" rel="noopener">Order on WhatsApp →</a>
-            </div>
-          </div>
-
-          <!-- Product / Item 2: Streetwear & Apparel -->
-          <div class="card">
-            <img
-              src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80"
-              alt="Streetwear tee product showcase"
-              loading="lazy"
-              onerror="this.style.display='none'"
-            />
-            <div class="card-body">
-              <div>
-                <h3>Streetwear &amp; Storefronts</h3>
-                <p>Storefront templates built for fashion, accessories, and everyday items with fast mobile load.</p>
-              </div>
-              <a class="card-link" href="https://wa.me/2347076853201?text=Hi%20BGS%2C%20I%20want%20to%20order%20or%20book%20a%20Storefront." target="_blank" rel="noopener">Book a Storefront →</a>
-            </div>
-          </div>
-
-          <!-- Product / Item 3: Tech & Accessories -->
-          <div class="card">
-            <img
-              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
-              alt="Audio gear and tech accessories"
-              loading="lazy"
-              onerror="this.style.display='none'"
-            />
-            <div class="card-body">
-              <div>
-                <h3>Gadgets &amp; Custom Builds</h3>
-                <p>Showcases for gadgets, gear, and custom web builds deployed smoothly via GitHub and Cloudflare.</p>
-              </div>
-              <a class="card-link" href="https://wa.me/2347076853201?text=Hi%20BGS%2C%20I%20want%20to%20order%20or%20discuss%20a%20custom%20build." target="_blank" rel="noopener">Chat on WhatsApp →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="container">
-        <h2 class="section-title">Live Storefront</h2>
-        <div class="grid">
-          <div class="card">
-            <img
-              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80"
-              alt="BGS Marketplace live checkout experience"
-              loading="lazy"
-              onerror="this.style.display='none'"
-            />
-            <div class="card-body">
-              <div>
-                <h3>BGS Marketplace</h3>
-                <p>Live storefront built for BGS with interactive shopping bag and WhatsApp order flow.</p>
-              </div>
-              <a class="card-link" href="https://bgs-marketplace.dchuksadophy.workers.dev" target="_blank" rel="noopener">Open Live Storefront →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
-      <span>© 2026 BGS Company. All rights reserved.</span>
-      <span>WhatsApp: +234 707 685 3201</span>
-    </div>
-  </footer>
-</body>
-</html>
+              <a class="card-link" href="
+                
