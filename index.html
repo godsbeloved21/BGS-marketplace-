@@ -307,6 +307,7 @@
       color: var(--text);
     }
 
+    /* Bigo Moving Bot + Chat */
     .ai-box,
     .feedback-box {
       background: var(--card);
@@ -325,6 +326,54 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bigo-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @keyframes bigoMove {
+      0%, 100% {
+        transform: translateX(0px) translateY(0px) rotate(-2deg);
+      }
+      50% {
+        transform: translateX(8px) translateY(-4px) rotate(3deg);
+      }
+    }
+
+    @keyframes bigoBlink {
+      0%, 92%, 100% {
+        transform: scaleY(1);
+      }
+      96% {
+        transform: scaleY(0.15);
+      }
+    }
+
+    .moving-bot {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #22c55e, #0ea5e9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: bigoMove 2.2s ease-in-out infinite;
+      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.25);
+      flex-shrink: 0;
+    }
+
+    .moving-bot svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .bot-eye {
+      transform-origin: center;
+      animation: bigoBlink 3.4s infinite;
     }
 
     .ai-status {
@@ -363,8 +412,8 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
-      min-height: 110px;
-      max-height: 240px;
+      min-height: 120px;
+      max-height: 260px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -377,6 +426,7 @@
       border-radius: 10px;
       font-size: 0.92rem;
       max-width: 92%;
+      white-space: pre-line;
     }
 
     .bubble-ai {
@@ -505,7 +555,7 @@
       <div class="nav-links">
         <a href="#web-and-shop">Web &amp; Shop</a>
         <a href="#terms">Terms &amp; Conditions</a>
-        <a href="#bgs-ai">BGS AI</a>
+        <a href="#bigo-ai">Bigo</a>
         <a href="#feedback">Feedback</a>
         <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20chat%20about%20Web%20%26%20Shop." target="_blank" rel="noopener">WhatsApp</a>
       </div>
@@ -522,7 +572,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20negotiate%20a%20web%20build%20for%20my%20wallet." target="_blank" rel="noopener">Negotiate Web Build</a>
-          <a class="btn btn-outline" href="#bgs-ai">Ask BGS AI</a>
+          <a class="btn btn-outline" href="#bigo-ai">Chat with Bigo</a>
         </div>
       </div>
 
@@ -615,27 +665,293 @@
       </div>
     </section>
 
-    <section id="bgs-ai">
+    <section id="bigo-ai">
       <div class="container">
-        <h2 class="section-title">BGS AI</h2>
-        <p class="section-sub">Ask a question or tap a quick button below.</p>
+        <h2 class="section-title">Bigo</h2>
+        <p class="section-sub">Ask Bigo any question—school life, math, BGS Web &amp; Shop, or anything else on your mind.</p>
         <div class="ai-box">
           <div class="ai-top">
-            <strong>BGS AI Assistant</strong>
-            <span class="ai-status">READY</span>
+            <div class="bigo-brand">
+              <div class="moving-bot" aria-hidden="true">
+                <svg viewBox="0 0 32 32">
+                  <line x1="16" y1="2" x2="16" y2="7" stroke="#061109" stroke-width="2.4" stroke-linecap="round" />
+                  <circle cx="16" cy="2" r="2.2" fill="#facc15" />
+                  <rect x="6" y="7" width="20" height="17" rx="5" fill="#0b0f17" />
+                  <circle class="bot-eye" cx="12.5" cy="15" r="2.2" fill="#22c55e" />
+                  <circle class="bot-eye" cx="19.5" cy="15" r="2.2" fill="#22c55e" />
+                  <path d="M12 20 Q16 22.5 20 20" stroke="#f8fafc" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <strong>Bigo</strong>
+                <div style="font-size:0.8rem; color:var(--muted);">Moving AI Chat • School, Math, Web &amp; Shop</div>
+              </div>
+            </div>
+            <span class="ai-status">MOVING &amp; READY</span>
           </div>
 
           <div class="chips">
-            <button type="button" class="chip" data-q="What is Web and Shop?">What is Web &amp; Shop?</button>
-            <button type="button" class="chip" data-q="What are the terms and conditions?">Terms &amp; conditions</button>
-            <button type="button" class="chip" data-q="Is pricing negotiable for my wallet?">Negotiable for wallet</button>
+            <button type="button" class="chip" data-q="How do I balance school life, exams, and rest?">School life tips</button>
+            <button type="button" class="chip" data-q="24 * 8 + 15">Math example</button>
+            <button type="button" class="chip" data-q="What is Web and Shop and what are your terms?">Web, Shop &amp; Terms</button>
           </div>
 
           <div id="aiLog" class="chat-log" aria-live="polite">
             <div class="bubble bubble-ai">
-              Hi! I am BGS AI. Ask about Web &amp; Shop, upfront payment, delivery address, or negotiable pricing for your wallet.
+              Hey! I'm Bigo. Ask me anything—school life, math, BGS Web &amp; Shop, or any general question.
+
+Are you satisfied with my answer or do you wanna go deeper?
             </div>
           </div>
 
-          <form id="aiForm" class
-  
+          <form id="aiForm" class="chat-form">
+            <input id="aiInput" class="input" type="text" placeholder="Ask Bigo anything (school life, math, BGS, or any topic)..." required />
+            <button type="submit" class="btn">Ask Bigo</button>
+          </form>
+
+          <div class="chat-foot">
+            <span>Direct WhatsApp: <strong>+234 707 685 3201</strong></span>
+            <a id="aiWaLink" class="card-link" href="https://wa.me/2347076853201?text=Hi%20Bigo%2C%20I%20want%20to%20go%20deeper%20on%20WhatsApp." target="_blank" rel="noopener">Continue on WhatsApp →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="feedback">
+      <div class="container">
+        <h2 class="section-title">Feedback</h2>
+        <p class="section-sub">Write your feedback below—post it here or send it directly to WhatsApp.</p>
+        <div class="feedback-box">
+          <form id="fbForm" class="fb-grid">
+            <div class="fb-top">
+              <input id="fbName" class="input" type="text" placeholder="Your name (optional)" maxlength="60" />
+              <select id="fbRating" class="select" aria-label="Rating">
+                <option value="5/5">5/5 — Great</option>
+                <option value="4/5">4/5 — Good</option>
+                <option value="3/5">3/5 — Okay</option>
+              </select>
+            </div>
+            <textarea id="fbText" class="textarea" placeholder="Write your feedback here..." required></textarea>
+            <div class="fb-actions">
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn">Post Feedback</button>
+                <a id="fbWaLink" class="btn btn-outline" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20here%20is%20my%20feedback%3A%20" target="_blank" rel="noopener">Send to WhatsApp</a>
+              </div>
+              <div id="fbStatus" class="fb-note" aria-live="polite"></div>
+            </div>
+          </form>
+          <div id="fbList" class="fb-items"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 BGS Company • Local &amp; International • All rights reserved. Do not copy.</span>
+      <span>WhatsApp: +234 707 685 3201</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const WA = "2347076853201";
+
+      const aiLog = document.getElementById("aiLog");
+      const aiForm = document.getElementById("aiForm");
+      const aiInput = document.getElementById("aiInput");
+      const aiWaLink = document.getElementById("aiWaLink");
+      const chips = document.querySelectorAll(".chip");
+
+      function finishWithFollowUp(answer) {
+        return answer.trim() + "\n\nAre you satisfied with my answer or do you wanna go deeper?";
+      }
+
+      function trySolveMath(raw) {
+        const cleaned = raw
+          .toLowerCase()
+          .replace(/^(what is|calculate|solve|find|evaluate)\s+/i, "")
+          .replace(/\?/g, "")
+          .replace(/×/g, "*")
+          .replace(/÷/g, "/")
+          .replace(/\^/g, "**")
+          .trim();
+
+        const eqMatch = cleaned.match(/^([+-]?\d*\.?\d*)\s*\*?\s*x\s*([+-]\s*\d+\.?\d*)?\s*=\s*([+-]?\d+\.?\d*)$/);
+        if (eqMatch) {
+          const aStr = eqMatch[1];
+          const a = aStr === "" || aStr === "+" ? 1 : aStr === "-" ? -1 : parseFloat(aStr);
+          const b = eqMatch[2] ? parseFloat(eqMatch[2].replace(/\s+/g, "")) : 0;
+          const c = parseFloat(eqMatch[3]);
+          if (!Number.isNaN(a) && a !== 0 && !Number.isNaN(b) && !Number.isNaN(c)) {
+            const x = (c - b) / a;
+            return "For " + raw.trim() + ": subtract/move " + b + " to get " + a + "x = " + (c - b) + ", so x = " + x + ".";
+          }
+        }
+
+        if (/^[0-9+\-*/().\s*]+$/.test(cleaned) && /[0-9]/.test(cleaned) && /[+\-*/]/.test(cleaned)) {
+          try {
+            const result = Function('"use strict"; return (' + cleaned + ");")();
+            if (typeof result === "number" && Number.isFinite(result)) {
+              return cleaned + " = " + result + ".";
+            }
+          } catch (e) {}
+        }
+
+        return null;
+      }
+
+      function getBigoReply(text) {
+        const q = text.toLowerCase().trim();
+
+        if (
+          q.includes("who created") ||
+          q.includes("who made") ||
+          q.includes("creator") ||
+          q.includes("owner") ||
+          q.includes("who owns") ||
+          q.includes("built this") ||
+          q.includes("founder")
+        ) {
+          return finishWithFollowUp("This site was created by David Chuks-Adophy.");
+        }
+
+        const mathAnswer = trySolveMath(text);
+        if (mathAnswer) {
+          return finishWithFollowUp(mathAnswer);
+        }
+
+        if (q.includes("math") || q.includes("algebra") || q.includes("fraction") || q.includes("equation") || q.includes("geometry") || q.includes("formula")) {
+          return finishWithFollowUp(
+            "For math, break the problem into steps: identify what is given, apply the rule/formula carefully, and check your answer at the end. Type a math expression or equation (like 2x + 6 = 14 or 45 * 3) and Bigo will work it out."
+          );
+        }
+
+        if (q.includes("school") || q.includes("study") || q.includes("exam") || q.includes("test") || q.includes("class") || q.includes("lecture") || q.includes("hostel") || q.includes("assignment") || q.includes("note")) {
+          return finishWithFollowUp(
+            "For school life: keep a simple daily study block instead of cramming at the last minute, review past questions/notes actively, protect your sleep so your brain retains what you read, and team up with classmates when a topic gets tough."
+          );
+        }
+
+        if ((q.includes("web") && q.includes("shop")) || q.includes("wallet") || q.includes("negotiat") || q.includes("term") || q.includes("condition") || q.includes("address") || q.includes("upfront") || q.includes("pay") || q.includes("copy")) {
+          return finishWithFollowUp(
+            "BGS Web & Shop: Web builds are affordable and negotiable for your wallet; Shop items require a delivery address and upfront payment; we aim for peak satisfaction locally and internationally; and copying the site without permission is not allowed. WhatsApp: +234 707 685 3201."
+          );
+        }
+
+        return finishWithFollowUp(
+          "Bigo heard you on \"" +
+            text.trim() +
+            "\". Here is the quick take: start with the main point, break it into clear steps, and apply it practically—or reach out on WhatsApp (+234 707 685 3201) if you want direct help."
+        );
+      }
+
+      function appendBubble(who, text) {
+        const el = document.createElement("div");
+        el.className = "bubble " + (who === "user" ? "bubble-user" : "bubble-ai");
+        el.textContent = text;
+        aiLog.appendChild(el);
+        aiLog.scrollTop = aiLog.scrollHeight;
+      }
+
+      function askBigo(question) {
+        const clean = question.trim();
+        if (!clean) return;
+        appendBubble("user", clean);
+        const reply = getBigoReply(clean);
+        setTimeout(function () {
+          appendBubble("ai", reply);
+        }, 120);
+        aiWaLink.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi Bigo, regarding \"" + clean + "\" — I want to go deeper.");
+      }
+
+      aiForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        askBigo(aiInput.value);
+        aiInput.value = "";
+        aiInput.focus();
+      });
+
+      chips.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          askBigo(btn.getAttribute("data-q") || btn.textContent);
+        });
+      });
+
+      const fbForm = document.getElementById("fbForm");
+      const fbName = document.getElementById("fbName");
+      const fbRating = document.getElementById("fbRating");
+      const fbText = document.getElementById("fbText");
+      const fbStatus = document.getElementById("fbStatus");
+      const fbList = document.getElementById("fbList");
+      const fbWaLink = document.getElementById("fbWaLink");
+      const FB_KEY = "bgs_feedback_items_v1";
+
+      function readFeedback() {
+        try {
+          return JSON.parse(localStorage.getItem(FB_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function writeFeedback(items) {
+        try {
+          localStorage.setItem(FB_KEY, JSON.stringify(items));
+        } catch (e) {}
+      }
+
+      function drawFeedback(items) {
+        fbList.innerHTML = "";
+        items.slice(0, 6).forEach(function (item) {
+          const row = document.createElement("div");
+          row.className = "fb-item";
+          const head = document.createElement("div");
+          const who = document.createElement("strong");
+          who.textContent = item.name || "Visitor";
+          const rate = document.createElement("span");
+          rate.textContent = item.rating || "";
+          head.appendChild(who);
+          head.appendChild(rate);
+          const body = document.createElement("p");
+          body.textContent = item.text;
+          row.appendChild(head);
+          row.appendChild(body);
+          fbList.appendChild(row);
+        });
+      }
+
+      function updateFbWhatsApp() {
+        const n = (fbName.value || "Visitor").trim();
+        const r = fbRating.value;
+        const t = (fbText.value || "").trim();
+        const msg = "Hi BGS Company, feedback from " + n + " [" + r + "]: " + (t || "Sharing feedback.");
+        fbWaLink.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+      }
+
+      fbName.addEventListener("input", updateFbWhatsApp);
+      fbRating.addEventListener("change", updateFbWhatsApp);
+      fbText.addEventListener("input", updateFbWhatsApp);
+
+      fbForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const clean = fbText.value.trim();
+        if (!clean) return;
+        const next = [{
+          name: (fbName.value || "Visitor").trim(),
+          rating: fbRating.value,
+          text: clean
+        }].concat(readFeedback());
+        writeFeedback(next);
+        drawFeedback(next);
+        updateFbWhatsApp();
+        fbText.value = "";
+        fbStatus.textContent = "Posted! You can also send it to WhatsApp.";
+      });
+
+      drawFeedback(readFeedback());
+      updateFbWhatsApp();
+    })();
+  </script>
+</body>
+</html>
