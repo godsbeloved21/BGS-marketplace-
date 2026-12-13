@@ -307,7 +307,6 @@
       color: var(--text);
     }
 
-    /* Bigo Moving Bot + Chat */
     .ai-box,
     .feedback-box {
       background: var(--card);
@@ -698,9 +697,7 @@
 
           <div id="aiLog" class="chat-log" aria-live="polite">
             <div class="bubble bubble-ai">
-              Hey! I'm Bigo. Ask me anything—school life, math, BGS Web &amp; Shop, or any general question.
-
-Are you satisfied with my answer or do you wanna go deeper?
+              Hey! I'm Bigo. Ask me anything—school life, math, BGS Web &amp; Shop, or whatever is on your mind.
             </div>
           </div>
 
@@ -711,7 +708,7 @@ Are you satisfied with my answer or do you wanna go deeper?
 
           <div class="chat-foot">
             <span>Direct WhatsApp: <strong>+234 707 685 3201</strong></span>
-            <a id="aiWaLink" class="card-link" href="https://wa.me/2347076853201?text=Hi%20Bigo%2C%20I%20want%20to%20go%20deeper%20on%20WhatsApp." target="_blank" rel="noopener">Continue on WhatsApp →</a>
+            <a id="aiWaLink" class="card-link" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20chat%20about%20BGS." target="_blank" rel="noopener">Chat on WhatsApp →</a>
           </div>
         </div>
       </div>
@@ -729,7 +726,8 @@ Are you satisfied with my answer or do you wanna go deeper?
                 <option value="5/5">5/5 — Great</option>
                 <option value="4/5">4/5 — Good</option>
                 <option value="3/5">3/5 — Okay</option>
-              </select>
+
+                              </select>
             </div>
             <textarea id="fbText" class="textarea" placeholder="Write your feedback here..." required></textarea>
             <div class="fb-actions">
@@ -756,93 +754,158 @@ Are you satisfied with my answer or do you wanna go deeper?
   <script>
     (function () {
       const WA = "2347076853201";
-
       const aiLog = document.getElementById("aiLog");
       const aiForm = document.getElementById("aiForm");
       const aiInput = document.getElementById("aiInput");
       const aiWaLink = document.getElementById("aiWaLink");
       const chips = document.querySelectorAll(".chip");
 
-      function finishWithFollowUp(answer) {
-        return answer.trim() + "\n\nAre you satisfied with my answer or do you wanna go deeper?";
-      }
+      let lastTopic = null;
+      let lastQuestion = "";
 
-      function trySolveMath(raw) {
-        const cleaned = raw
+      function solveMath(raw) {
+        const s = raw
           .toLowerCase()
-          .replace(/^(what is|calculate|solve|find|evaluate)\s+/i, "")
+          .replace(/^(what is|calculate|solve|find|evaluate|compute)\s+/i, "")
           .replace(/\?/g, "")
           .replace(/×/g, "*")
           .replace(/÷/g, "/")
           .replace(/\^/g, "**")
           .trim();
 
-        const eqMatch = cleaned.match(/^([+-]?\d*\.?\d*)\s*\*?\s*x\s*([+-]\s*\d+\.?\d*)?\s*=\s*([+-]?\d+\.?\d*)$/);
+        const pctMatch = s.match(/^(\d+(?:\.\d+)?)\s*%\s*(?:of\s*)?(\d+(?:\.\d+)?)$/);
+        if (pctMatch) {
+          const pct = parseFloat(pctMatch[1]);
+          const num = parseFloat(pctMatch[2]);
+          const ans = (pct / 100) * num;
+          return pct + "% of " + num + " is " + ans + ".";
+        }
+
+        const eqMatch = s.match(/^([+-]?\d*\.?\d*)\s*\*?\s*x\s*([+-]\s*\d+\.?\d*)?\s*=\s*([+-]?\d+\.?\d*)$/);
         if (eqMatch) {
           const aStr = eqMatch[1];
           const a = aStr === "" || aStr === "+" ? 1 : aStr === "-" ? -1 : parseFloat(aStr);
           const b = eqMatch[2] ? parseFloat(eqMatch[2].replace(/\s+/g, "")) : 0;
           const c = parseFloat(eqMatch[3]);
           if (!Number.isNaN(a) && a !== 0 && !Number.isNaN(b) && !Number.isNaN(c)) {
-            const x = (c - b) / a;
-            return "For " + raw.trim() + ": subtract/move " + b + " to get " + a + "x = " + (c - b) + ", so x = " + x + ".";
+            const rhs = c - b;
+            const x = rhs / a;
+            return (
+              "Step 1: Move " + b + " to the other side -> " + a + "x = " + rhs + ".\n" +
+              "Step 2: Divide by " + a + " -> x = " + x + "."
+            );
           }
         }
 
-        if (/^[0-9+\-*/().\s*]+$/.test(cleaned) && /[0-9]/.test(cleaned) && /[+\-*/]/.test(cleaned)) {
+        if (/^[0-9+\-*/().\s*]+$/.test(s) && /[0-9]/.test(s) && /[+\-*/]/.test(s)) {
           try {
-            const result = Function('"use strict"; return (' + cleaned + ");")();
-            if (typeof result === "number" && Number.isFinite(result)) {
-              return cleaned + " = " + result + ".";
+            const val = Function('"use strict"; return (' + s + ");")();
+            if (typeof val === "number" && Number.isFinite(val)) {
+              return s + " = " + val + ".";
             }
           } catch (e) {}
         }
-
         return null;
       }
 
-      function getBigoReply(text) {
-        const q = text.toLowerCase().trim();
+      function goDeeperReply() {
+        if (lastTopic === "school") {
+          return (
+            "Going deeper on school life:\n" +
+            "1. Active recall beats re-reading—close your notes and write or explain what you just read in your own words.\n" +
+            "2. Use 35–45 minute focus sprints with a 5–10 minute break so your brain doesn't burn out.\n" +
+            "3. Past questions show how lecturers/examiners actually frame traps, not just textbook theory.\n" +
+            "Which subject or exam prep are you dealing with right now?"
+          );
+        }
+        if (lastTopic === "bgs") {
+          return (
+            "Going deeper on BGS:\n" +
+            "• Web builds are priced fairly and negotiable based on your budget/wallet—we start once upfront payment is settled.\n" +
+            "• Shop orders require a clear delivery address and upfront payment so dispatch isn't delayed.\n" +
+            "What kind of site or product are you looking at?"
+          );
+        }
+        if (lastTopic === "math") {
+          return (
+            "Going deeper on math:\n" +
+            "Always write down what's given first, watch signs (+ and -) when moving terms across '=', and do a quick estimate before calculating so wild numbers jump out immediately.\n" +
+            "Drop another problem or tell me what topic you're stuck on."
+          );
+        }
+        if (lastQuestion) {
+          return (
+            "Let's break \"" + lastQuestion + "\" down further:\n" +
+            "Think about the core cause first, then the practical step you can take today, and then what could go wrong.\n" +
+            "Which part do you want to zoom in on?"
+          );
+        }
+        return "Tell me what topic you want to unpack and we'll dig into the details.";
+      }
+
+      function getBigoReply(rawText) {
+        const text = rawText.trim();
+        const q = text.toLowerCase();
+
+        if (/^(hi+|hyy+|hey+|yo+|sup|what'?s up|good morning|good afternoon|good evening|how are you|how u dey|how are u)/i.test(q)) {
+          lastTopic = "greeting";
+          return "Hey! Bigo here—doing good. What's on your mind today: school, math, BGS Web & Shop, or just chatting?";
+        }
+
+        if (q.includes("go deeper") || q.includes("explain more") || q.includes("more details") || q.includes("break it down")) {
+          return goDeeperReply();
+        }
 
         if (
           q.includes("who created") ||
           q.includes("who made") ||
           q.includes("creator") ||
-          q.includes("owner") ||
           q.includes("who owns") ||
           q.includes("built this") ||
           q.includes("founder")
         ) {
-          return finishWithFollowUp("This site was created by David Chuks-Adophy.");
+          lastTopic = "creator";
+          return "This site was created by David Chuks-Adophy.";
         }
 
-        const mathAnswer = trySolveMath(text);
-        if (mathAnswer) {
-          return finishWithFollowUp(mathAnswer);
-        }
-
-        if (q.includes("math") || q.includes("algebra") || q.includes("fraction") || q.includes("equation") || q.includes("geometry") || q.includes("formula")) {
-          return finishWithFollowUp(
-            "For math, break the problem into steps: identify what is given, apply the rule/formula carefully, and check your answer at the end. Type a math expression or equation (like 2x + 6 = 14 or 45 * 3) and Bigo will work it out."
+        if (q.includes("whatsapp") || q.includes("contact") || q.includes("number") || q.includes("phone") || q.includes("order") || q.includes("price") || q.includes("negotiat") || q.includes("wallet")) {
+          lastTopic = "bgs";
+          return (
+            "For BGS Web & Shop: web builds are affordable and negotiable for your wallet, upfront payment is required to start, and shop orders need a delivery address.\n" +
+            "You can reach out on WhatsApp at +234 707 685 3201."
           );
         }
 
-        if (q.includes("school") || q.includes("study") || q.includes("exam") || q.includes("test") || q.includes("class") || q.includes("lecture") || q.includes("hostel") || q.includes("assignment") || q.includes("note")) {
-          return finishWithFollowUp(
-            "For school life: keep a simple daily study block instead of cramming at the last minute, review past questions/notes actively, protect your sleep so your brain retains what you read, and team up with classmates when a topic gets tough."
-          );
+        const mathRes = solveMath(text);
+        if (mathRes) {
+          lastTopic = "math";
+          lastQuestion = text;
+          return mathRes + "\nNeed another one or want to see how that rule works?";
         }
 
-        if ((q.includes("web") && q.includes("shop")) || q.includes("wallet") || q.includes("negotiat") || q.includes("term") || q.includes("condition") || q.includes("address") || q.includes("upfront") || q.includes("pay") || q.includes("copy")) {
-          return finishWithFollowUp(
-            "BGS Web & Shop: Web builds are affordable and negotiable for your wallet; Shop items require a delivery address and upfront payment; we aim for peak satisfaction locally and internationally; and copying the site without permission is not allowed. WhatsApp: +234 707 685 3201."
-          );
+        if (q.includes("math") || q.includes("algebra") || q.includes("equation") || q.includes("fraction") || q.includes("geometry") || q.includes("trig") || q.includes("calculus")) {
+          lastTopic = "math";
+          lastQuestion = text;
+          return "Math gets way easier when you treat it like a puzzle—isolate what you're solving for step by step. Drop an expression or equation here (like 3x - 6 = 9 or 125 / 5) and I'll solve it with you.";
         }
 
-        return finishWithFollowUp(
-          "Bigo heard you on \"" +
-            text.trim() +
-            "\". Here is the quick take: start with the main point, break it into clear steps, and apply it practically—or reach out on WhatsApp (+234 707 685 3201) if you want direct help."
+        if (q.includes("school") || q.includes("study") || q.includes("exam") || q.includes("test") || q.includes("lecture") || q.includes("class") || q.includes("assignment") || q.includes("hostel") || q.includes("campus") || q.includes("gpa") || q.includes("cgpa")) {
+          lastTopic = "school";
+          lastQuestion = text;
+          return "School is a marathon, not a single all-nighter. Lock in small daily study windows, test yourself with past questions instead of just highlighting notes, and keep your sleep decent so your brain actually stores it. What course or routine are you trying to fix?";
+        }
+
+        if (q.includes("web") || q.includes("shop") || q.includes("term") || q.includes("condition") || q.includes("address") || q.includes("upfront") || q.includes("copy")) {
+          lastTopic = "bgs";
+          lastQuestion = text;
+          return "BGS Web & Shop runs on clear rules: peak satisfaction locally and internationally, affordable & wallet-negotiable web builds, upfront payment to begin, a delivery address required for shop items, and no copying site content.";
+        }
+
+        lastTopic = "general";
+        lastQuestion = text;
+        return (
+          "Interesting point on \"" + text + "\".\n" +
+          "The straightest way to look at it is to separate the core fact from the practical next step—what angle of it matters most to you right now?"
         );
       }
 
@@ -862,7 +925,7 @@ Are you satisfied with my answer or do you wanna go deeper?
         setTimeout(function () {
           appendBubble("ai", reply);
         }, 120);
-        aiWaLink.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi Bigo, regarding \"" + clean + "\" — I want to go deeper.");
+        aiWaLink.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi BGS Company, I want to chat about: " + clean);
       }
 
       aiForm.addEventListener("submit", function (e) {
