@@ -1,19 +1,37 @@
 const BGS_API = "https://bgs-unified-backend.onrender.com";
 
-export async function bgsMarketplaceListings() {
-  const res = await fetch(`${BGS_API}/api/marketplace/listings`);
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || "Failed to load listings");
+async function postJson(path, payload) {
+  const res = await fetch(`${BGS_API}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify(payload),
+  });
+
+  let data = {};
+  try {
+    data = await res.json();
+  } catch {
+    data = {};
+  }
+
+  if (!res.ok) {
+    throw new Error(data.message || data.error || `Request failed (${res.status})`);
+  }
+
   return data;
 }
 
 export async function bgsMarketplaceOrder(payload) {
-  const res = await fetch(`${BGS_API}/api/marketplace/orders`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || "Order failed");
-  return data;
+  return postJson("/api/orders", payload);
 }
+
+export async function bgsCompanySignup(payload) {
+  return postJson("/api/auth/signup", payload);
+}
+
+export async function bgsCompanyLogin(payload) {
+  return postJson("/api/auth/login", payload);
+}
+
+export const bgsOrder = bgsMarketplaceOrder;
