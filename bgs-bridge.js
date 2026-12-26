@@ -1,4 +1,5 @@
 const BGS_API = "https://bgs-unified-backend.onrender.com";
+
 export async function bgsMarketplaceListings() {
   const res = await fetch(`${BGS_API}/api/marketplace/listings`);
   const data = await res.json();
